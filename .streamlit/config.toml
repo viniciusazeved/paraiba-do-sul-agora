@@ -1,0 +1,21 @@
+[theme]
+base = "light"
+primaryColor = "#14587f"
+backgroundColor = "#fbfcfa"
+secondaryBackgroundColor = "#eef1ec"
+textColor = "#15242b"
+font = "Bahnschrift, 'DIN Alternate', 'Roboto Condensed', 'Segoe UI', sans-serif"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[server]
+# A página do mapa tem 1,5 MB e comprime para cerca de metade: abre mais depressa no celular.
+enableWebsocketCompression = true
+# Ninguém manda arquivo para este app.
+maxUploadSize = 1
+maxMessageSize = 5
