@@ -14,7 +14,7 @@ toolbarMode = "minimal"
 showErrorDetails = "none"
 
 [server]
-# A página do mapa tem 1,5 MB e comprime para cerca de metade: abre mais depressa no celular.
+# A página do mapa tem 3,1 MB e comprime para cerca de dois terços: abre mais depressa no celular.
 enableWebsocketCompression = true
 # Ninguém manda arquivo para este app.
 maxUploadSize = 1

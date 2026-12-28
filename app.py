@@ -93,7 +93,7 @@ def entra(dado: bytes) -> None:
 def porta(dado: bytes, aviso: str | None) -> None:
     with st.container(key="porta"):
         st.title(TITULO, anchor=False)
-        st.write("Vazão calculada a cada hora em trechos de rio sem posto de medição.")
+        st.write("Vazão calculada a cada hora no rio Paraíba do Sul e em 933 trechos dos seus afluentes.")
         with st.form("entrada", border=False):
             st.text_input("Senha", type="password", autocomplete="current-password", max_chars=100, key="senha")
             st.checkbox("Lembrar neste aparelho", value=True, key="lembrar")
