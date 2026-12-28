@@ -39,11 +39,16 @@ SEM_PRESSA = """<style>
 </style>"""
 
 # Lê a chave guardada no navegador. O servidor não a recebe de outro jeito: a hospedagem retira os cookies dos pedidos.
+# E devolve à moldura da hospedagem a altura da janela: em tela larga, com ?embed=true, a regra dela dá 150 pixels.
 APARELHO = st.components.v2.component(
     "aparelho",
     js=f"""export default ({{ setStateValue }}) => {{
       let chave = "";
       try {{ chave = localStorage.getItem("{GUARDADO}") || ""; }} catch (e) {{}}
+      try {{
+        for (const q of parent.document.querySelectorAll("iframe"))
+          if (q.contentWindow === window) q.parentElement.parentElement.style.minHeight = "100svh";
+      }} catch (e) {{}}
       setStateValue("chave", chave);
     }}""",
 )
