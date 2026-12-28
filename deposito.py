@@ -54,8 +54,9 @@ def _atualiza() -> None:
 def _baixa(nome: str) -> bool:
     global _dado, _etag
     cabecalhos = {"If-None-Match": _etag[nome]} if nome in _etag else {}
+    novo = f"?h={int(time.time())}"  # endereço sempre novo: no meio de uma troca, o GitHub guarda por um tempo o "não existe"
     try:
-        r = httpx.get(ORIGEM + nome, headers=cabecalhos, follow_redirects=True, timeout=5)
+        r = httpx.get(ORIGEM + nome + novo, headers=cabecalhos, follow_redirects=True, timeout=5)
     except httpx.HTTPError:
         return False
     if r.status_code == 304:
